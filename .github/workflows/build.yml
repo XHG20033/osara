@@ -74,7 +74,7 @@ jobs:
       - name: build
         run: scons build "publisher=${{ env.publisher }}" version=${{ env.version }}
       - name: sign Windows build
-        if: ${{ github.event_name == 'push' && runner.os == 'Windows' }}
+        if: ${{ github.event_name == 'push' && runner.os == 'Windows' && github.repository == 'jcsteh/osara' }}
         uses: azure/trusted-signing-action@v0
         with:
           azure-tenant-id: ${{ secrets.AZURE_TENANT_ID }}
@@ -89,7 +89,7 @@ jobs:
       - name: installer
         run: scons installer "publisher=${{ env.publisher }}" version=${{ env.version }}
       - name: sign Windows installer
-        if: ${{ github.event_name == 'push' && runner.os == 'Windows' }}
+        if: ${{ github.event_name == 'push' && runner.os == 'Windows' && github.repository == 'jcsteh/osara' }}
         uses: azure/trusted-signing-action@v0
         with:
           azure-tenant-id: ${{ secrets.AZURE_TENANT_ID }}
@@ -101,7 +101,7 @@ jobs:
           files-folder: ${{ github.workspace }}\installer
           files-folder-filter: exe
       - name: sign Mac
-        if: ${{ github.event_name == 'push' && runner.os == 'macOS' }}
+        if: ${{ github.event_name == 'push' && runner.os == 'macOS' && github.repository == 'jcsteh/osara' }}
         env:
           APPLE_ID: ${{ secrets.APPLE_ID }}
           APPLE_ID_PASSWORD: ${{ secrets.APPLE_ID_PASSWORD }}
@@ -264,7 +264,7 @@ jobs:
           echo "Mac app signed and notarized successfully!"
       # We only need to upload the pot on one OS. We arbitrarily pick Windows.
       - name: pot
-        if: ${{ github.event_name == 'push' && runner.os == 'Windows' }}
+        if: ${{ github.event_name == 'push' && runner.os == 'Windows' && github.repository == 'jcsteh/osara' }}
         env:
           crowdinAuthToken: ${{ secrets.CROWDIN_AUTH_TOKEN }}
         run: |
@@ -325,7 +325,7 @@ jobs:
       macInstallerUrl: ${{ steps.getBuildUrl.outputs.macUrl }}
   publish:
     # This job updates the website with the new readme and snapshots.
-    if: ${{ github.event_name == 'push' }}
+    if: ${{ github.event_name == 'push' && github.repository == 'jcsteh/osara' }}
     needs: build
     runs-on: ubuntu-latest
     permissions:
