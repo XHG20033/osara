@@ -797,7 +797,7 @@ class ParamsDialog {
 			// The native TreeView moves by the number of visible rows, which can
 			// be as few as one or two with larger fonts or high DPI scaling.
 			// Instead, move by a fixed number of visible items.
-			constexpr int pageItems = 5;
+			constexpr int pageItems = 8;
 			HTREEITEM item = TreeView_GetSelection(dialog->paramTree);
 			if (item) {
 				HTREEITEM newItem = item;
